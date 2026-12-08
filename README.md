@@ -37,6 +37,12 @@ Qualquer trecho entre `[colchetes]` sai marcado em amarelo. É uma lacuna: preen
 
 `demo/` fica fora do deploy. Mesmo com o filtro, olhe cada imagem antes de publicar: texto dentro de gráficos (canvas) não é conferido.
 
+## Publicação (Vercel)
+
+O site está em https://portfolio-italocuellas.vercel.app (projeto `portfolio-italocuellas`, time "Italo"). A Vercel não está ligada ao Git: o deploy contém só um `vercel.json` que serve os arquivos do repositório público pelo jsDelivr, fixados num commit (`cdn.jsdelivr.net/gh/geekplay01/Portifolio-ItaloCuellas@<commit>/...`). Ele também força `text/html` nas duas páginas, porque o jsDelivr entrega HTML como texto puro.
+
+Para publicar uma mudança: commit e push no `main`, depois um novo deploy com o `vercel.json` apontando para o commit novo. Página nova precisa de uma regra nova em `rewrites` e em `headers`. Se um dia a Vercel for ligada ao repositório (importar pelo painel), esse `vercel.json` deixa de ser necessário.
+
 ## Regra de sigilo
 
 Nada de marca, logo, cores, clientes, fornecedores, pessoas, códigos ou valores reais da empresa. As capturas saem só de banco sintético.
