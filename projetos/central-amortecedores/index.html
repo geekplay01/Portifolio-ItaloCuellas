@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Amortecedores — estudo de caso</title>
+<meta name="title-pt" content="Central de Amortecedores — estudo de caso">
+<meta name="title-en" content="Shock Absorber Hub — case study">
+<meta name="description" content="Sistema web de engenharia de produto construído com IA. Estudo de caso com dados fictícios.">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><span class="mark" aria-hidden="true">IC</span>Ítalo Freire Cuellas</a>
+  <nav aria-label="Principal">
+    <a href="#features"><span lang="pt">Funcionalidades</span><span lang="en">Features</span></a>
+    <a href="#arquitetura"><span lang="pt">Arquitetura</span><span lang="en">Architecture</span></a>
+    <a href="#ia"><span lang="pt">Como foi feito</span><span lang="en">How it was built</span></a>
+  </nav>
+  <div class="toggles">
+    <button id="btn-lang" type="button">EN</button>
+    <button id="btn-theme" type="button">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</div></header>
+
+<main id="conteudo">
+<section class="hero" style="padding-bottom:64px"><div class="wrap" style="display:block">
+  <a class="btn ghost" href="../../#projetos" style="margin-bottom:40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
+  <div class="reveal">
+  <p class="eyebrow"><span lang="pt">Estudo de caso · dados fictícios</span><span lang="en">Case study · fictitious data</span></p>
+  <h1><span lang="pt">Central de Amortecedores</span><span lang="en">Shock Absorber Hub</span></h1>
+  <p class="lead" lang="pt">Um sistema web interno que reúne em um só lugar o que a engenharia de produto de amortecedores precisa: catálogo, desenvolvimento, validação de desenhos de fornecedor, alterações de engenharia, vendas, estoque e garantia.</p>
+  <p class="lead" lang="en">An internal web system that brings together everything shock absorber product engineering needs: catalog, development, supplier drawing validation, engineering changes, sales, inventory and warranty.</p>
+  </div>
+  <div class="shot reveal" style="margin-top:56px"><img src="../../assets/img/dashboard.webp" width="1600" height="1000" decoding="async" alt="Dashboard com indicadores do catálogo, desenvolvimento e vendas" data-alt-pt="Dashboard com indicadores do catálogo, desenvolvimento e vendas" data-alt-en="Dashboard with catalog, development and sales indicators"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b>25</b><span lang="pt">telas</span><span lang="en">screens</span></div>
+    <div class="stat"><b>46</b><span lang="pt">módulos Python (~11,6 mil linhas)</span><span lang="en">Python modules (~11.6k lines)</span></div>
+    <div class="stat"><b>153</b><span lang="pt">testes automatizados</span><span lang="en">automated tests</span></div>
+    <div class="stat"><b>8 min → 35 s</b><span lang="pt">sincronização diária com o ERP</span><span lang="en">daily ERP sync</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap reveal">
+  <p class="eyebrow"><span lang="pt">Contexto</span><span lang="en">Context</span></p>
+  <h2><span lang="pt">O problema</span><span lang="en">The problem</span></h2>
+  <p class="lead" lang="pt">A informação de cada produto ficava espalhada entre uma planilha-mestre, o ERP e pastas de desenho. Validar o desenho de um fornecedor, abrir uma alteração de engenharia ou saber se um item estava em ruptura exigia juntar tudo à mão.</p>
+  <p class="lead" lang="en">Each product's information was scattered across a master spreadsheet, the ERP and drawing folders. Validating a supplier drawing, opening an engineering change or checking whether an item was out of stock meant pulling it all together by hand.</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="section-head reveal" style="margin-bottom:8px">
+    <p class="eyebrow"><span lang="pt">Funcionalidades</span><span lang="en">Features</span></p>
+    <h2><span lang="pt">O que o sistema faz</span><span lang="en">What the system does</span></h2>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Validação de desenho com IA (F-008)</span><span lang="en">AI-assisted drawing validation (F-008)</span></h3>
+      <ul lang="pt">
+        <li>Desenho de referência e do fornecedor lado a lado, com zoom, arraste e sobreposição alinhada automaticamente.</li>
+        <li>Cotas marcadas com um clique na imagem; tolerâncias como «553±3» são interpretadas.</li>
+        <li>Leitura opcional das medidas pela API do Claude.</li>
+        <li>Cada medida vira A (aprovado) ou R (reprovado); a conclusão gera o formulário em Excel e PDF com revisão.</li>
+      </ul>
+      <ul lang="en">
+        <li>Reference and supplier drawings side by side, with zoom, pan and auto-aligned overlay.</li>
+        <li>Dimensions marked with one click on the image; tolerances like “553±3” are parsed.</li>
+        <li>Optional dimension reading through the Claude API.</li>
+        <li>Each dimension is A (approved) or R (rejected); completion generates the form in Excel and PDF with revision control.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/validacao.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Validação: desenho de referência e do fornecedor lado a lado, cotas numeradas lidas pela IA" data-alt-pt="Validação: desenho de referência e do fornecedor lado a lado, cotas numeradas lidas pela IA" data-alt-en="Validation: reference and supplier drawings side by side, numbered dimensions read by AI"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Alteração de engenharia — ECO (F-101)</span><span lang="en">Engineering change notice — ECO (F-101)</span></h3>
+      <ul lang="pt">
+        <li>Numeração automática por ano, conferida de novo antes de gravar.</li>
+        <li>Impactos em estoque, vendas, trânsito, pedidos e garantia sugeridos a partir dos dados.</li>
+        <li>Regiões alteradas marcadas no desenho (zoom até 8×) e anexadas.</li>
+        <li>Resumo traduzido para o inglês por IA e rascunho de e-mail pronto. O sistema nunca envia sozinho.</li>
+      </ul>
+      <ul lang="en">
+        <li>Automatic yearly numbering, re-checked before saving.</li>
+        <li>Impact on stock, sales, transit, orders and warranty suggested from the data.</li>
+        <li>Changed regions marked on the drawing (up to 8× zoom) and attached.</li>
+        <li>Overview translated into English by AI and a ready email draft. The system never sends on its own.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/eco.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ECO: desenho vigente e novo, arquivos gerados e rascunho do e-mail" data-alt-pt="ECO: desenho vigente e novo, arquivos gerados e rascunho do e-mail" data-alt-en="ECO: current and new drawing, generated files and e-mail draft"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Desenvolvimento e metas</span><span lang="en">Development and goals</span></h3>
+      <ul lang="pt">
+        <li>Itens em desenvolvimento e redesenvolvimento por estágio, com filtros que ficam no link.</li>
+        <li>Contagem por código distinto, sem itens bloqueados ou inativos.</li>
+        <li>Anel de meta com ritmo e projeção de fim de ano; barras mensais clicáveis.</li>
+      </ul>
+      <ul lang="en">
+        <li>Development and redevelopment items by stage, with filters kept in the link.</li>
+        <li>Counts by distinct code, excluding blocked or inactive items.</li>
+        <li>Goal ring with pace and year-end projection; clickable monthly bars.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/desenvolvimento.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Lista de itens em desenvolvimento com filtros" data-alt-pt="Lista de itens em desenvolvimento com filtros" data-alt-en="List of items under development with filters"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Catálogo e ficha do item</span><span lang="en">Catalog and item page</span></h3>
+      <ul lang="pt">
+        <li>Busca por código próprio, OEM ou de concorrente, com ou sem pontuação.</li>
+        <li>Passar o mouse no código mostra a silhueta do amortecedor com comprimento mínimo e máximo.</li>
+        <li>Comparação técnica de 2 a 4 produtos, com as diferenças destacadas.</li>
+        <li>Par lado direito / lado esquerdo (LD/LE) encontrado automaticamente.</li>
+      </ul>
+      <ul lang="en">
+        <li>Search by own, OEM or competitor code, with or without punctuation.</li>
+        <li>Hovering a code shows the shock absorber silhouette with minimum and maximum length.</li>
+        <li>Technical comparison of 2 to 4 products, with differences highlighted.</li>
+        <li>Right/left side (RH/LH) pair found automatically.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/produtos.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Catálogo de produtos com busca, filtros e atalhos" data-alt-pt="Catálogo de produtos com busca, filtros e atalhos" data-alt-en="Product catalog with search, filters and shortcuts"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Aprovação de IPI com assinaturas</span><span lang="en">Tax (IPI) approval with signatures</span></h3>
+      <ul lang="pt">
+        <li>Fila com três assinaturas em qualquer ordem; a assinatura perde a validade se o valor mudar no ERP.</li>
+        <li>Sugestão de alíquota por regras em cascata.</li>
+        <li>Aprovadores entram por convite de uso único, válido por 7 dias.</li>
+      </ul>
+      <ul lang="en">
+        <li>Queue with three signatures in any order; a signature expires if the value changes in the ERP.</li>
+        <li>Rate suggestion through cascading rules.</li>
+        <li>Approvers join via single-use invites valid for 7 days.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/ipi.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Aprovação de IPI com assinaturas" data-alt-pt="Aprovação de IPI com assinaturas" data-alt-en="Tax (IPI) approval with signatures"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Vendas, estoque e lead time</span><span lang="en">Sales, inventory and lead time</span></h3>
+      <ul lang="pt">
+        <li>Curva ABC (80% / 95%), comparação com o ano anterior e mapa de vendas por estado.</li>
+        <li>Cobertura de estoque em meses e projeção de 6 meses que aponta o primeiro mês com falta.</li>
+        <li>Previsão de chegada pela mediana do fornecedor (faixa p25–p75), com alertas de pedido parado ou atrasado.</li>
+      </ul>
+      <ul lang="en">
+        <li>ABC analysis (80% / 95%), year-over-year comparison and sales map by state.</li>
+        <li>Stock coverage in months and a 6-month projection that flags the first month short.</li>
+        <li>Arrival forecast from the supplier median (p25–p75 range), with stalled or late order alerts.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/vendas.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Vendas: indicadores e faturamento mensal dos últimos 24 meses" data-alt-pt="Vendas: indicadores e faturamento mensal dos últimos 24 meses" data-alt-en="Sales: indicators and monthly revenue for the last 24 months"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Garantia e cobertura de mercado</span><span lang="en">Warranty and market coverage</span></h3>
+      <ul lang="pt">
+        <li>Índice de garantia por estado e Pareto de defeitos com linha de 80%.</li>
+        <li>Cada veículo classificado como «temos», «em desenvolvimento» ou «não temos».</li>
+      </ul>
+      <ul lang="en">
+        <li>Warranty rate by state and defect Pareto with an 80% line.</li>
+        <li>Each vehicle classified as “covered”, “in development” or “not covered”.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/cobertura.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Cobertura de concorrentes: referências equivalentes por marca" data-alt-pt="Cobertura de concorrentes: referências equivalentes por marca" data-alt-en="Competitor coverage: equivalent references by brand"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Amostras e qualidade de dados</span><span lang="en">Samples and data quality</span></h3>
+      <ul lang="pt">
+        <li>Compra de amostras em quadro kanban (arrastar ou teclado) e fluxo de envio em lote.</li>
+        <li>Anomalias e equivalências com pontuação de 0 a 100%, que nunca são aprovadas sozinhas.</li>
+        <li>Conflitos entre fontes resolvidos por prioridade, sem sobrescrever nada automaticamente.</li>
+      </ul>
+      <ul lang="en">
+        <li>Sample purchasing on a kanban board (drag or keyboard) and batch shipping flow.</li>
+        <li>Anomalies and equivalences scored 0–100%, never approved automatically.</li>
+        <li>Conflicts between sources resolved by priority, never overwritten automatically.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/amostras.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Controle de amostras" data-alt-pt="Controle de amostras" data-alt-en="Sample tracking"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div>
+      <h3><span lang="pt">Sincronização, Excel e tema</span><span lang="en">Sync, Excel and theme</span></h3>
+      <ul lang="pt">
+        <li>Sincronização diária agendada, com trava contra execução dupla e recusa de cargas incompletas.</li>
+        <li>Exportação em Excel padronizada em todas as telas, com título, data e filtros.</li>
+        <li>Tema claro e escuro, com os gráficos acompanhando a troca.</li>
+      </ul>
+      <ul lang="en">
+        <li>Scheduled daily sync, locked against double runs and refusing incomplete loads.</li>
+        <li>Standardized Excel export on every screen, with title, date and filters.</li>
+        <li>Light and dark themes, with charts following the switch.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../../assets/img/validacao-escuro.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Validação no tema escuro" data-alt-pt="Validação no tema escuro" data-alt-en="Validation in the dark theme"></div>
+  </div>
+</div></section>
+
+<section id="arquitetura" class="band"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow"><span lang="pt">Arquitetura</span><span lang="en">Architecture</span></p>
+    <h2><span lang="pt">Do dado à tela</span><span lang="en">From data to screen</span></h2>
+  </div>
+  <div class="arch reveal">
+    <div class="col">
+      <div class="box"><b><span lang="pt">Planilha-mestre</span><span lang="en">Master spreadsheet</span></b><span class="muted" lang="pt">fonte da verdade do catálogo</span><span class="muted" lang="en">catalog source of truth</span></div>
+      <div class="box"><b>ERP · SQL Server</b><span class="muted" lang="pt">somente leitura (SELECT)</span><span class="muted" lang="en">read-only (SELECT)</span></div>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="col">
+      <div class="box"><b>Python · Flask</b><span class="muted" lang="pt">46 módulos de regra</span><span class="muted" lang="en">46 rule modules</span></div>
+      <div class="box"><b>SQLite</b><span class="muted" lang="pt">banco local + backups</span><span class="muted" lang="en">local database + backups</span></div>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="col">
+      <div class="box"><b>JavaScript · Chart.js</b><span class="muted" lang="pt">25 telas, sem build</span><span class="muted" lang="en">25 screens, no build step</span></div>
+      <div class="box"><b>Claude API · <span lang="pt">e-mail</span><span lang="en">email</span></b><span class="muted" lang="pt">leitura de desenhos, tradução, rascunhos</span><span class="muted" lang="en">drawing reading, translation, drafts</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ia"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow"><span lang="pt">Processo</span><span lang="en">Process</span></p>
+    <h2><span lang="pt">Como foi feito</span><span lang="en">How it was built</span></h2>
+  </div>
+  <div class="grid">
+    <div class="card reveal">
+      <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 16 2 2 4-4"/></svg></span>
+      <h3><span lang="pt">Com IA, em etapas</span><span lang="en">With AI, step by step</span></h3>
+      <p class="muted" lang="pt">Construído com o Claude Code em 24 etapas. Cada etapa tem as decisões registradas e as regras de negócio documentadas com o arquivo que as implementa.</p>
+      <p class="muted" lang="en">Built with Claude Code over 24 stages. Each stage has its decisions recorded, and business rules are documented alongside the file that implements them.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span>
+      <h3><span lang="pt">Testes com dados fictícios</span><span lang="en">Tests on fictitious data</span></h3>
+      <p class="muted" lang="pt">153 testes rodam sobre um banco sintético e um servidor falso; a chamada à IA é substituída por um dublê. Uma guarda aborta se um teste apontar para o banco real.</p>
+      <p class="muted" lang="en">153 tests run against a synthetic database and a fake server; the AI call is replaced by a stub. A guard aborts if a test points at the real database.</p>
+    </div>
+    <div class="card reveal">
+      <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <h3><span lang="pt">Seguro por padrão</span><span lang="en">Safe by default</span></h3>
+      <p class="muted" lang="pt">O ERP só aceita SELECT, credenciais ficam fora do repositório e nada é enviado, aprovado ou sobrescrito sem uma pessoa decidir.</p>
+      <p class="muted" lang="en">The ERP only accepts SELECT, credentials stay out of the repository, and nothing is sent, approved or overwritten without a person deciding.</p>
+    </div>
+  </div>
+  <div class="actions"><a class="btn ghost" href="../../#projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span lang="pt">Voltar aos projetos</span><span lang="en">Back to projects</span></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Ítalo Freire Cuellas</span>
+  <span><span lang="pt">Todas as capturas usam dados fictícios. Nomes, códigos e valores reais foram omitidos.</span><span lang="en">All screenshots use fictitious data. Real names, codes and values were omitted.</span></span>
+</div></footer>
+</body>
+</html>

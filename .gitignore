@@ -1,0 +1,7 @@
+.vercel/
+*.db
+*.env
+.env*
+# demo/capturar.py lista os nomes reais que ele troca por fictícios: fica só no PC
+demo/
+__pycache__/

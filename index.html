@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ítalo Freire Cuellas — Engenharia de produto + ferramentas com IA</title>
+<meta name="title-pt" content="Ítalo Freire Cuellas — Engenharia de produto + ferramentas com IA">
+<meta name="title-en" content="Ítalo Freire Cuellas — Product engineering + AI-built tools">
+<meta name="description" content="Portfólio de ferramentas de engenharia de produto construídas com IA.">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+  /* Miniatura abstrata do app no card do projeto */
+  .mini { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; display: grid; gap: 10px; }
+  .mini .bar { height: 10px; width: 45%; border-radius: 4px; background: var(--line); }
+  .mini .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini .tiles i { height: 42px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); position: relative; }
+  .mini .tiles i::after { content: ""; position: absolute; left: 8px; bottom: 8px; width: 40%; height: 8px; border-radius: 3px; background: var(--accent); opacity: .8; }
+  .mini .chart { display: flex; align-items: end; gap: 6px; height: 96px; padding: 8px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
+  .mini .chart i { flex: 1; border-radius: 3px 3px 0 0; background: var(--accent); opacity: .35; }
+  .mini .chart i:nth-child(3n) { opacity: .85; }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">IC</span>Ítalo Freire Cuellas</a>
+  <nav aria-label="Principal">
+    <a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
+    <a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a>
+    <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="toggles">
+    <button id="btn-lang" type="button">EN</button>
+    <button id="btn-theme" type="button">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</div></header>
+
+<main id="conteudo">
+<section class="hero"><div class="wrap">
+  <div class="reveal">
+    <p class="eyebrow"><span lang="pt">Engenheiro mecânico · ferramentas com IA</span><span lang="en">Mechanical engineer · AI-built tools</span></p>
+    <h1 lang="pt">Resolvo problemas de engenharia de produto e <em>transformo a solução em ferramenta.</em></h1>
+    <h1 lang="en">I solve product engineering problems and <em>turn the solution into a tool.</em></h1>
+    <p class="lead" lang="pt">4+ anos em engenharia de produto automotiva: desenho 2D/3D, GD&amp;T, validação e PPAP. Não sou programador de formação: construo com IA (Claude Code) os sistemas que a engenharia usa no dia a dia.</p>
+    <p class="lead" lang="en">4+ years in automotive product engineering: 2D/3D drawings, GD&amp;T, validation and PPAP. I'm not a developer by training: I use AI (Claude Code) to build the systems engineering relies on every day.</p>
+    <div class="actions">
+      <a class="btn" href="#projetos"><span lang="pt">Ver projetos</span><span lang="en">See projects</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="assets/cv/curriculo-pt.pdf" lang="pt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Currículo (PDF)</a>
+      <a class="btn ghost" href="assets/cv/resume-en.pdf" lang="en">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Résumé (PDF)</a>
+    </div>
+  </div>
+
+  <svg class="drawing reveal" viewBox="0 0 560 250" role="img" aria-label="Desenho técnico de um amortecedor com cotas">
+    <defs>
+      <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 1 L10 5 L0 9 z" style="fill: var(--accent)"/>
+      </marker>
+    </defs>
+    <line x1="16" y1="130" x2="544" y2="130" stroke="currentColor" stroke-width="1" stroke-dasharray="16 4 2 4" opacity=".35"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <circle cx="62" cy="130" r="22"/><circle cx="62" cy="130" r="9"/>
+      <rect x="84" y="123" width="14" height="14"/>
+      <rect x="98" y="122" width="150" height="16" rx="2"/>
+      <rect x="248" y="110" width="16" height="40" rx="2"/>
+      <rect x="264" y="100" width="200" height="60" rx="6"/>
+      <line x1="300" y1="100" x2="300" y2="160" opacity=".35"/>
+      <line x1="430" y1="100" x2="430" y2="160" opacity=".35"/>
+      <rect x="464" y="123" width="14" height="14"/>
+      <circle cx="500" cy="130" r="22"/><circle cx="500" cy="130" r="9"/>
+    </g>
+    <g class="dim" stroke="currentColor" stroke-width="1" fill="none">
+      <line x1="62" y1="104" x2="62" y2="42"/><line x1="500" y1="104" x2="500" y2="42"/>
+      <line x1="62" y1="52" x2="500" y2="52" marker-start="url(#seta)" marker-end="url(#seta)"/>
+      <line x1="264" y1="164" x2="264" y2="206"/><line x1="464" y1="164" x2="464" y2="206"/>
+      <line x1="264" y1="198" x2="464" y2="198" marker-start="url(#seta)" marker-end="url(#seta)"/>
+      <polyline points="410,100 428,80 470,80"/>
+    </g>
+    <text x="281" y="42" text-anchor="middle">553 ± 3</text>
+    <text x="364" y="220" text-anchor="middle">200</text>
+    <text x="434" y="74">Ø 60</text>
+    <text class="label" x="16" y="244" lang="pt">AMORTECEDOR · VISTA LATERAL · SEM ESCALA</text>
+    <text class="label" x="16" y="244" lang="en">SHOCK ABSORBER · SIDE VIEW · NOT TO SCALE</text>
+  </svg>
+</div></section>
+
+<section id="projetos" class="band"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow"><span lang="pt">Projetos</span><span lang="en">Projects</span></p>
+    <h2><span lang="pt">Ferramentas que construí</span><span lang="en">Tools I've built</span></h2>
+    <p class="lead" lang="pt">Cada projeto nasceu de um problema real da engenharia. Todos aparecem aqui com dados fictícios.</p>
+    <p class="lead" lang="en">Each project came from a real engineering problem. All are shown here with fictitious data.</p>
+  </div>
+  <div class="grid">
+    <a class="card project reveal" href="projetos/central-amortecedores/">
+      <div class="body">
+        <span class="kicker">01 · <span lang="pt">Sistema web</span><span lang="en">Web system</span></span>
+        <h3><span lang="pt">Central de Amortecedores</span><span lang="en">Shock Absorber Hub</span></h3>
+        <p class="muted" lang="pt">Catálogo, desenvolvimento, validação de desenho de fornecedor com leitura por IA, ECO, vendas, estoque e garantia em um só lugar.</p>
+        <p class="muted" lang="en">Catalog, development, supplier drawing validation with AI reading, ECO, sales, inventory and warranty in one place.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">Claude API</span></div>
+        <span class="more"><span lang="pt">Ver estudo de caso</span><span lang="en">Read the case study</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="thumb" aria-hidden="true">
+        <div class="mini">
+          <span class="bar"></span>
+          <div class="tiles"><i></i><i></i><i></i></div>
+          <div class="chart"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:80%"></i></div>
+        </div>
+      </div>
+    </a>
+    <div class="card soon reveal">
+      <span class="kicker">02 · <span lang="pt">Em breve</span><span lang="en">Coming soon</span></span>
+      <h3><span lang="pt">Próximas ferramentas</span><span lang="en">More tools</span></h3>
+      <p class="muted" style="margin:0" lang="pt">Outras ferramentas que estou construindo entram aqui.</p>
+      <p class="muted" style="margin:0" lang="en">Other tools I'm building will be added here.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="sobre"><div class="wrap">
+  <div class="split">
+    <div class="reveal">
+      <p class="eyebrow"><span lang="pt">Sobre</span><span lang="en">About</span></p>
+      <h2><span lang="pt">Engenharia primeiro, código depois</span><span lang="en">Engineering first, code second</span></h2>
+      <p class="muted" lang="pt">Sou engenheiro mecânico e trabalho com engenharia de produto automotiva para veículos leves e pesados. Cuido do ciclo completo: análise de peças OEM, desenho técnico, plano de validação, PPAP e homologação de fornecedores nacionais e internacionais.</p>
+      <p class="muted" lang="en">I'm a mechanical engineer working in automotive product engineering for light and heavy vehicles. I handle the full cycle: OEM part analysis, technical drawings, validation plans, PPAP and qualification of domestic and international suppliers.</p>
+      <p class="muted" lang="pt">Quando a rotina pede uma ferramenta que não existe, eu construo com IA.</p>
+      <p class="muted" lang="en">When the routine needs a tool that doesn't exist, I build it with AI.</p>
+    </div>
+    <div class="card reveal">
+      <span class="kicker"><span lang="pt">Competências</span><span lang="en">Skills</span></span>
+      <h3><span lang="pt">Engenharia</span><span lang="en">Engineering</span></h3>
+      <div class="tags" style="margin:0 0 20px"><span class="tag">SolidWorks</span><span class="tag">AutoCAD</span><span class="tag">GD&amp;T</span><span class="tag">APQP</span><span class="tag">FMEA</span><span class="tag">PPAP</span></div>
+      <h3><span lang="pt">Dados</span><span lang="en">Data</span></h3>
+      <div class="tags" style="margin:0 0 20px"><span class="tag">Power BI</span><span class="tag">Power Apps</span><span class="tag">SAP</span><span class="tag">Protheus</span></div>
+      <h3><span lang="pt">Desenvolvimento com IA</span><span lang="en">AI-assisted development</span></h3>
+      <div class="tags" style="margin:0 0 20px"><span class="tag">Claude Code</span><span class="tag">Cursor</span><span class="tag">Claude API</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">Git</span></div>
+      <p class="muted" style="margin:0"><span lang="pt">Português nativo · inglês fluente</span><span lang="en">Portuguese (native) · English (fluent)</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="contato" class="band"><div class="wrap contact reveal">
+  <div>
+    <p class="eyebrow"><span lang="pt">Contato</span><span lang="en">Contact</span></p>
+    <h2 style="margin:0"><span lang="pt">Vamos conversar</span><span lang="en">Let's talk</span></h2>
+  </div>
+  <div class="actions" style="margin:0">
+    <a class="btn" href="mailto:italo.cuellas@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>italo.cuellas@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/italocuellas" rel="me">LinkedIn
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Ítalo Freire Cuellas</span>
+  <span><span lang="pt">Dados mostrados nos projetos são fictícios.</span><span lang="en">Data shown in the projects is fictitious.</span></span>
+</div></footer>
+</body>
+</html>
