@@ -29,13 +29,24 @@
       var s = sit[p.situacao];
       return '<tr class="' + p.situacao + '"><td class="item">' + (i + 1) + '</td><td class="nome">' + d(p.nome) + '</td><td class="faz">' + d(p.faz) + '</td>' +
         '<td class="sit ' + p.situacao + '"><i aria-hidden="true"></i>' + d({ pt: s[0], en: s[1] }) + '</td>' +
-        '<td class="ir">' + (p.slug ? '<a class="ver" href="' + base + 'projetos/' + p.slug + '/">' + d({ pt: 'Abrir', en: 'Open' }) + '</a>' : '') + '</td></tr>';
+        '<td class="ir">' + (p.slug ? '<a class="ver" href="' + base + 'projetos/' + p.slug + '/index.html">' + d({ pt: 'Abrir', en: 'Open' }) + '</a>' : '') + '</td></tr>';
     }).join('');
   }
 
-  /* amortecedor: comprime e estende, com a cota acompanhando */
-  function amortecedor() {
-    var svg = $('#amortecedor'); if (!svg) return;
+  /* folha do topo: eixo, engrenagem e amortecedor se traçam em sequência; o amortecedor comprime e estende com a cota acompanhando */
+  function folha() {
+    var svg = $('#folha'); if (!svg) return;
+    var dentes = $('#dentes', svg);
+    if (dentes) {   // engrenagem de 20 dentes: topo e fundo em arco, flancos retos
+      var cx = 390, cy = 150, ro = 96, rr = 84, z = 20, p = 2 * Math.PI / z, d = '';
+      var pt = function (r, a) { return (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); };
+      for (var i = 0; i < z; i++) {
+        var a = i * p - Math.PI / 2;
+        d += (i ? 'L' : 'M') + pt(rr, a) + 'L' + pt(ro, a + .2 * p) + 'A' + ro + ' ' + ro + ' 0 0 1 ' + pt(ro, a + .45 * p) +
+             'L' + pt(rr, a + .65 * p) + 'A' + rr + ' ' + rr + ' 0 0 1 ' + pt(rr, a + p);
+      }
+      dentes.setAttribute('d', d + 'Z');
+    }
     var k = 590 / 553, xd = 730, haste = $('#haste', svg), olho = $('#olho-esq', svg), ext = $('#ext-esq', svg), cota = $('#cota-l', svg), txt = $('#cota-txt', svg);
     function pos(L) {
       var x = xd - L * k;
@@ -44,20 +55,33 @@
       txt.setAttribute('x', (x + xd) / 2); txt.textContent = Math.round(L) + ' ± 3';
     }
     pos(553);
-    if (calmo) return;
-    var LMAX = 553, LMIN = 340, ciclo = 6200, inicio = null, visivel = true;
-    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }).observe(svg);
+    var pecas = $$('.pg', svg), i0 = 0;
+    if (calmo) { pecas[0].classList.add('on'); return; }
     function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function quadro(ts) {
-      if (inicio === null) inicio = ts;
-      if (visivel) {
-        var t = ((ts - inicio) % ciclo) / ciclo, f;
-        if (t < .18) f = 0; else if (t < .5) f = ease((t - .18) / .32); else if (t < .68) f = 1; else f = 1 - ease((t - .68) / .32);
-        pos(LMAX - (LMAX - LMIN) * f);
+    function comprimir() {   // um ciclo: estende → comprime → estende
+      var inicio = null, ciclo = 5600;
+      function quadro(ts) {
+        if (inicio === null) inicio = ts;
+        var t = (ts - inicio) / ciclo, f;
+        if (t >= 1) return pos(553);
+        if (t < .1) f = 0; else if (t < .45) f = ease((t - .1) / .35); else if (t < .6) f = 1; else f = 1 - ease((t - .6) / .4);
+        pos(553 - 213 * f); requestAnimationFrame(quadro);
       }
       requestAnimationFrame(quadro);
     }
-    setTimeout(function () { requestAnimationFrame(quadro); }, 2300);
+    var visivel = true, pendente = null;
+    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel && pendente) { var f = pendente; pendente = null; f(); } }).observe(svg);
+    function quandoVisivel(f) { if (visivel && !document.hidden) f(); else pendente = f; }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && visivel && pendente) { var f = pendente; pendente = null; f(); } });
+    function mostrar() {
+      var p = pecas[i0]; p.classList.add('on');
+      if (p.hasAttribute('data-amortecedor')) setTimeout(comprimir, 2200);
+      setTimeout(function () {
+        p.classList.add('sai');
+        setTimeout(function () { p.classList.remove('on', 'sai'); i0 = (i0 + 1) % pecas.length; quandoVisivel(mostrar); }, 750);
+      }, +p.getAttribute('data-tempo'));
+    }
+    quandoVisivel(mostrar);
   }
 
   /* demonstrações ao vivo: o WebP animado só carrega quando aparece na tela; com movimento reduzido, fica o pôster e um botão */
@@ -88,10 +112,40 @@
           if (calmo) {
             img.src = b.dataset.poster;
             if (!$('.play', img.parentNode)) aoVivo.botao(img);
-          } else img.src = b.dataset.anim;
+          } else {   // esmaece, volta já com o pôster (1º quadro, leve) e passa à gravação quando ela carregar
+            var anim = b.dataset.anim, pre = new Image();
+            img.classList.add('trocando');
+            setTimeout(function () {
+              if (img.dataset.anim !== anim) return;   // outro botão foi clicado no meio
+              img.src = b.dataset.poster;
+              img.onload = function () { img.onload = null; img.classList.remove('trocando'); };
+              pre.onload = function () { if (img.dataset.anim === anim) img.src = anim; };
+              pre.src = anim;
+            }, 280);
+          }
         });
       });
     });
+  }
+
+  /* seções entram ao aparecer: a linha do topo se traça, o conteúdo sobe e os números inteiros contam até o valor */
+  function revelar() {
+    var alvos = $$('.secao, .recurso, .numeros');
+    if (calmo || !('IntersectionObserver' in window)) return alvos.forEach(function (e) { e.classList.add('visto'); });
+    function contar(b) {
+      var txt = b.textContent.trim(); if (!/^\d+$/.test(txt)) return;
+      var fim = +txt, t0 = null;
+      function q(ts) { if (t0 === null) t0 = ts; var t = Math.min(1, (ts - t0) / 1200); b.textContent = Math.round(fim * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(q); }
+      b.textContent = '0'; requestAnimationFrame(q);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visto'); io.unobserve(e.target);
+        if (e.target.classList.contains('numeros')) $$('b', e.target).forEach(contar);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    alvos.forEach(function (e) { io.observe(e); });
   }
 
   /* cartão de contato */
@@ -112,6 +166,6 @@
     lista(); aplicar();
     $('#btn-lang').onclick = function () { lang = lang === 'pt' ? 'en' : 'pt'; localStorage.setItem('lang', lang); aplicar(); };
     $('#btn-theme').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', theme); aplicar(); };
-    amortecedor(); aoVivo(); vistas(); contato();
+    folha(); aoVivo(); vistas(); revelar(); contato();
   });
 })();

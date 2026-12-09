@@ -31,7 +31,7 @@ Mechanical Engineer with 4+ years in automotive product engineering (light and h
 - Followed continuous-improvement actions, keeping technical decisions traceable and engineering deadlines on track.
 
 ## Projects
-- **Shock Absorber Hub** — internal product engineering web system, built with AI (Claude Code): catalog, product development, supplier drawing validation with the Claude API, ECO, tax (IPI) approval, sales and ABC analysis, lead time, inventory and warranty. Python, Flask, SQLite, SQL Server (read-only), JavaScript, Chart.js. Case study with fictitious data: portfolio-italocuellas.vercel.app
+- **Product Hub** — internal product engineering web system for mechanical parts, in daily use, built with AI (Claude Code): catalog, product development, supplier drawing validation with the Claude API, ECO, tax (IPI) approval, sales and ABC analysis, lead time, inventory and warranty. Python, Flask, SQLite, SQL Server (read-only), JavaScript, Chart.js. Case study (screens with demo data): portfolio-italocuellas.vercel.app
 
 ## Education
 **B.Eng. in Mechanical Engineering** — Universidade Cruzeiro do Sul, São Paulo, Brazil · Jan 2020 – Dec 2024

@@ -77,14 +77,29 @@ html[data-theme="dark"] .ico-lua, html:not([data-theme="dark"]) .ico-sol { displ
 .folha .dim line, .folha .dim path { stroke: var(--teal); stroke-width: 1.2; fill: none; }
 .folha .dim text { fill: var(--teal-ink); font: 600 17px "Archivo", sans-serif; font-stretch: 82%; font-variant-numeric: tabular-nums; }
 .folha .carimbo rect { fill: none; stroke: var(--ink); stroke-width: 1; }
-.folha .carimbo text { fill: var(--ink); font: 500 11.5px "Archivo", sans-serif; font-stretch: 86%; }
-.folha .carimbo .t { font-weight: 650; font-size: 13px; font-stretch: 100%; }
-/* traçado entrando: cada contorno tem pathLength=1 */
-.js .folha .tr { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracar 1.1s cubic-bezier(.6,.1,.3,1) forwards; animation-delay: var(--d, 0s); }
-.js .folha .dim, .js .folha .eixo { opacity: 0; animation: surgir .5s ease-out forwards; animation-delay: var(--d, 1.4s); }
-@keyframes tracar { to { stroke-dashoffset: 0; } }
+.folha .carimbo text, .folha .ct text { fill: var(--ink); font: 500 11.5px "Archivo", sans-serif; font-stretch: 86%; }
+.folha .t { font-weight: 650; font-size: 13px; font-stretch: 100%; }
+.folha .tracejado { stroke-dasharray: 10 4 2 4; }
+/* folha com 3 peças em sequência (app.js liga .on numa e .sai ao trocar). Cada contorno tem pathLength=1. */
+.folha .pg { visibility: hidden; }
+.folha .pg.on { visibility: visible; }
+.folha .pg .tr, .folha .pg .tr2 { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.folha .pg .dim, .folha .pg .fx, .folha .pg .eixo, .folha .pg .ct { opacity: 0; transition: opacity .5s ease; }
+.folha .pg.on .tr { animation: tracar 1.5s cubic-bezier(.65,.05,.25,1) var(--d, 0s) forwards; }
+.folha .pg.on .eixo { opacity: .6; transition-delay: .1s; }
+.folha .pg.on .fx { opacity: .45; transition-delay: 1.1s; }
+.folha .pg.on .dim { opacity: 1; transition-delay: 1.5s; }
+.folha .pg.on .dim .tr2 { animation: tracar .8s ease-out 1.5s forwards; }
+.folha .pg.on .dim text { animation: subir .6s cubic-bezier(.2,.8,.2,1) 1.9s both; }
+.folha .pg.on .ct { opacity: 1; transition-delay: .4s; }
+.folha .pg.on .gira { transform-box: view-box; transform-origin: 390px 150px; animation: girar 24s linear 1.8s infinite; }
+.folha .pg.on.sai .tr, .folha .pg.on.sai .tr2 { animation: apagar .7s cubic-bezier(.5,0,.75,0) forwards; }
+.folha .pg.on.sai .dim, .folha .pg.on.sai .fx, .folha .pg.on.sai .eixo, .folha .pg.on.sai .ct { opacity: 0; transition-delay: 0s; transition-duration: .35s; }
+@keyframes tracar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes apagar { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@keyframes subir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes girar { to { transform: rotate(360deg); } }
 @keyframes surgir { to { opacity: 1; } }
-.js .folha .eixo { --d: .2s; }
 
 /* ---------- seções ---------- */
 section { scroll-margin-top: 72px; }
@@ -236,8 +251,37 @@ dialog.contato[open]::backdrop { animation: surgir .22s ease-out; }
   .lista tr { padding: 16px; border-bottom: 1px solid var(--rule); }
   .lista td { padding: 2px 0; border: 0; }
 }
+/* ---------- entrada das seções (app.js marca .visto quando a seção aparece) ---------- */
+.tela img { transition: opacity .28s ease; }
+.tela img.trocando { opacity: 0; }
+.mapa-sis .no.futuro rect { animation: acender 6s ease-in-out infinite; }
+.mapa-sis g.futuro + g.futuro rect { animation-delay: 2s; }
+.mapa-sis g.futuro + g.futuro + g.futuro rect { animation-delay: 4s; }
+.js .mapa-sis .liga.futuro { animation: fluxo 2.4s linear infinite; }
+@keyframes acender { 0%, 40%, 100% { stroke: var(--ink-2); fill: var(--sheet); } 12%, 24% { stroke: var(--teal); fill: var(--teal-wash); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1:not([hidden]), .js .hero .lead, .js .hero .botoes { animation: entrar .9s cubic-bezier(.2,.8,.2,1) both; }
+  .js .hero .lead { animation-delay: .12s; } .js .hero .botoes { animation-delay: .24s; }
+  .js .secao { position: relative; border-top-color: transparent; }
+  .js .secao::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--rule); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+  .js .secao.visto::before { transform: none; }
+  .js .secao .wrap > *, .js .secao .cab > * { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .js .secao .wrap > .cab { opacity: 1; transform: none; }
+  .js .secao.visto .wrap > *, .js .secao.visto .cab > * { opacity: 1; transform: none; }
+  .js .secao.visto .cab > :nth-child(2), .js .secao.visto .cab > :nth-child(3) { transition-delay: .1s; }
+  .js .secao.visto .wrap > :nth-child(2) { transition-delay: .18s; } .js .secao.visto .wrap > :nth-child(3) { transition-delay: .3s; }
+  .js .secao.visto .wrap > :nth-child(4) { transition-delay: .42s; }
+  .js .lista tbody tr { opacity: 0; transform: translateX(-12px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .js .visto .lista tbody tr { opacity: 1; transform: none; }
+  .js .visto .lista tbody tr:nth-child(1) { transition-delay: .3s; } .js .visto .lista tbody tr:nth-child(2) { transition-delay: .42s; }
+  .js .visto .lista tbody tr:nth-child(3) { transition-delay: .54s; } .js .visto .lista tbody tr:nth-child(4) { transition-delay: .66s; }
+  .js .recurso { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .js .recurso.visto { opacity: 1; transform: none; }
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .folha .tr { stroke-dashoffset: 0; } .js .folha .dim, .js .folha .eixo { opacity: 1; }
+  .folha .pg .tr, .folha .pg .tr2 { stroke-dashoffset: 0; } .folha .pg .dim, .folha .pg .ct, .folha .pg .eixo { opacity: 1; } .folha .pg .fx { opacity: .45; }
 }

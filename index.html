@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#conteudo"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./">Ítalo Freire Cuellas</a>
+  <a class="brand" href="index.html">Ítalo Freire Cuellas</a>
   <nav aria-label="Principal">
     <a href="#ao-vivo"><span lang="pt">Em uso</span><span lang="en">In use</span></a>
     <a href="#sistemas"><span lang="pt">Sistemas</span><span lang="en">Systems</span></a>
@@ -45,7 +45,7 @@
     </div>
   </div>
 
-  <svg id="amortecedor" class="folha" viewBox="0 0 820 352" role="img" data-label-pt="Desenho técnico de um amortecedor que comprime e estende, com a cota de comprimento acompanhando" data-label-en="Technical drawing of a shock absorber compressing and extending, with the length dimension following" aria-label="Desenho técnico de um amortecedor">
+  <svg id="folha" class="folha" viewBox="0 0 820 352" role="img" data-label-pt="Desenhos técnicos que se traçam em sequência: eixo escalonado, engrenagem de dentes retos e amortecedor, cada um com suas cotas" data-label-en="Technical drawings tracing themselves in turn: stepped shaft, spur gear and shock absorber, each with its dimensions" aria-label="Desenhos técnicos de peças mecânicas">
     <defs><marker id="seta" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="var(--teal)"/></marker></defs>
     <rect class="moldura" x="6" y="6" width="808" height="340"/>
     <rect class="moldura-int" x="22" y="22" width="776" height="308"/>
@@ -53,32 +53,75 @@
       <text x="87" y="14">1</text><text x="216" y="14">2</text><text x="345" y="14">3</text><text x="475" y="14">4</text><text x="604" y="14">5</text><text x="733" y="14">6</text>
       <text x="14" y="73">A</text><text x="14" y="176">B</text><text x="14" y="279">C</text>
     </g>
-    <g transform="translate(0 -22)">
-    <line class="eixo" x1="90" y1="190" x2="790" y2="190"/>
-    <g id="haste"><rect class="peca tr" pathLength="1" style="--d:.35s" x="26" y="180" width="300" height="20" rx="3"/></g>
-    <rect class="peca tr" pathLength="1" style="--d:.5s" x="396" y="168" width="14" height="44" rx="2"/>
-    <rect class="peca tr" pathLength="1" style="--d:.2s" x="410" y="158" width="290" height="64" rx="6"/>
-    <line class="peca-l" x1="440" y1="158" x2="440" y2="222"/><line class="peca-l" x1="670" y1="158" x2="670" y2="222"/>
-    <rect class="peca tr" pathLength="1" style="--d:.6s" x="700" y="182" width="8" height="16"/>
-    <circle class="peca tr" pathLength="1" style="--d:.7s" cx="730" cy="190" r="24"/><circle class="peca tr" pathLength="1" style="--d:.85s" cx="730" cy="190" r="10"/>
-    <g id="olho-esq">
-      <rect class="peca tr" pathLength="1" style="--d:.6s" x="20" y="182" width="8" height="16"/>
-      <circle class="peca tr" pathLength="1" style="--d:.7s" cx="0" cy="190" r="24"/><circle class="peca tr" pathLength="1" style="--d:.85s" cx="0" cy="190" r="10"/>
-    </g>
-    <g class="dim">
-      <line id="ext-esq" x1="140" y1="160" x2="140" y2="84"/><line x1="730" y1="162" x2="730" y2="84"/>
-      <line id="cota-l" x1="142" y1="96" x2="728" y2="96" marker-start="url(#seta)" marker-end="url(#seta)"/>
-      <text id="cota-txt" class="cota" x="435" y="84" text-anchor="middle">553 ± 3</text>
-      <path d="M600 158 L632 126 L700 126"/>
-      <text x="640" y="118">Ø 60</text>
-    </g>
-    </g>
     <g class="carimbo">
       <rect x="560" y="262" width="238" height="68"/><line x1="560" y1="284" x2="798" y2="284" stroke="var(--ink)"/><line x1="720" y1="284" x2="720" y2="330" stroke="var(--ink)"/>
-      <text class="t" x="570" y="278" lang="pt">Amortecedor telescópico</text><text class="t" x="570" y="278" lang="en">Telescopic shock absorber</text>
-      <text x="570" y="303" lang="pt">Vista lateral</text><text x="570" y="303" lang="en">Side view</text>
-      <text x="570" y="321" lang="pt">Sem escala, cotas em mm</text><text x="570" y="321" lang="en">Not to scale, mm</text>
-      <text x="730" y="303">Rev.</text><text class="t" x="730" y="322">05</text>
+      <text x="730" y="303">Rev.</text>
+    </g>
+
+    <g class="pg" data-tempo="6800">
+      <line class="eixo" x1="80" y1="150" x2="712" y2="150"/>
+      <path class="peca tr" pathLength="1" style="--d:.1s" d="M100 132 H200 V118 H390 V108 H520 V126 H690 V174 H520 V192 H390 V182 H200 V168 H100 Z"/>
+      <line class="peca-l fx" x1="200" y1="118" x2="200" y2="182"/><line class="peca-l fx" x1="390" y1="108" x2="390" y2="192"/><line class="peca-l fx" x1="520" y1="126" x2="520" y2="174"/>
+      <rect class="peca tr" pathLength="1" style="--d:.7s" x="420" y="142" width="70" height="16" rx="8"/>
+      <g class="dim">
+        <line class="tr2" pathLength="1" x1="100" y1="128" x2="100" y2="62"/><line class="tr2" pathLength="1" x1="690" y1="122" x2="690" y2="62"/>
+        <line class="tr2" pathLength="1" x1="102" y1="72" x2="688" y2="72" marker-start="url(#seta)" marker-end="url(#seta)"/>
+        <text class="cota" x="395" y="64" text-anchor="middle">290 ± 0,2</text>
+        <line class="tr2" pathLength="1" x1="390" y1="104" x2="390" y2="90"/><line class="tr2" pathLength="1" x1="520" y1="122" x2="520" y2="90"/>
+        <line class="tr2" pathLength="1" x1="392" y1="96" x2="518" y2="96" marker-start="url(#seta)" marker-end="url(#seta)"/>
+        <text class="cota" x="455" y="90" text-anchor="middle">65</text>
+        <path class="tr2" pathLength="1" d="M470 192 L500 222 L572 222"/><text class="cota" x="506" y="216">Ø 84 h6</text>
+        <path class="tr2" pathLength="1" d="M150 168 L175 215 L245 215"/><text class="cota" x="181" y="209">Ø 36 k6</text>
+      </g>
+      <g class="ct"><text class="t" x="570" y="278" lang="pt">Eixo escalonado</text><text class="t" x="570" y="278" lang="en">Stepped shaft</text>
+        <text x="570" y="303" lang="pt">Vista lateral</text><text x="570" y="303" lang="en">Side view</text>
+        <text x="570" y="321" lang="pt">Sem escala, cotas em mm</text><text x="570" y="321" lang="en">Not to scale, mm</text><text class="t" x="730" y="322">03</text></g>
+    </g>
+
+    <g class="pg" data-tempo="7200">
+      <line class="eixo" x1="270" y1="150" x2="510" y2="150"/><line class="eixo" x1="390" y1="36" x2="390" y2="264"/>
+      <g class="gira">
+        <path id="dentes" class="peca tr" pathLength="1" style="--d:.1s" d=""/>
+        <circle class="peca-l fx tracejado" cx="390" cy="150" r="90"/>
+        <circle class="peca tr" pathLength="1" style="--d:.5s" cx="390" cy="150" r="40"/>
+        <circle class="peca tr" pathLength="1" style="--d:.65s" cx="432" cy="108" r="11"/><circle class="peca tr" pathLength="1" style="--d:.7s" cx="432" cy="192" r="11"/>
+        <circle class="peca tr" pathLength="1" style="--d:.75s" cx="348" cy="192" r="11"/><circle class="peca tr" pathLength="1" style="--d:.8s" cx="348" cy="108" r="11"/>
+        <path class="peca tr" pathLength="1" style="--d:.9s" d="M386 134.5 V128 H394 V134.5 A16 16 0 1 1 386 134.5 Z"/>
+      </g>
+      <g class="dim">
+        <path class="tr2" pathLength="1" d="M458 82 L500 48 L585 48"/><text class="cota" x="506" y="42">Ø 88</text>
+        <path class="tr2" pathLength="1" d="M401 161 L470 230 L548 230"/><text class="cota" x="477" y="224">Ø 25 H7</text>
+        <text class="cota" x="60" y="62">z = 20</text><text class="cota" x="60" y="84">m = 4</text>
+      </g>
+      <g class="ct"><text class="t" x="570" y="278" lang="pt">Engrenagem de dentes retos</text><text class="t" x="570" y="278" lang="en">Spur gear</text>
+        <text x="570" y="303" lang="pt">Vista frontal</text><text x="570" y="303" lang="en">Front view</text>
+        <text x="570" y="321" lang="pt">Sem escala, cotas em mm</text><text x="570" y="321" lang="en">Not to scale, mm</text><text class="t" x="730" y="322">02</text></g>
+    </g>
+
+    <g class="pg" data-tempo="9800" data-amortecedor>
+      <g transform="translate(0 -40)">
+      <line class="eixo" x1="90" y1="190" x2="790" y2="190"/>
+      <g id="haste"><rect class="peca tr" pathLength="1" style="--d:.35s" x="26" y="180" width="300" height="20" rx="3"/></g>
+      <rect class="peca tr" pathLength="1" style="--d:.5s" x="396" y="168" width="14" height="44" rx="2"/>
+      <rect class="peca tr" pathLength="1" style="--d:.2s" x="410" y="158" width="290" height="64" rx="6"/>
+      <line class="peca-l fx" x1="440" y1="158" x2="440" y2="222"/><line class="peca-l fx" x1="670" y1="158" x2="670" y2="222"/>
+      <rect class="peca tr" pathLength="1" style="--d:.6s" x="700" y="182" width="8" height="16"/>
+      <circle class="peca tr" pathLength="1" style="--d:.7s" cx="730" cy="190" r="24"/><circle class="peca tr" pathLength="1" style="--d:.85s" cx="730" cy="190" r="10"/>
+      <g id="olho-esq">
+        <rect class="peca tr" pathLength="1" style="--d:.6s" x="20" y="182" width="8" height="16"/>
+        <circle class="peca tr" pathLength="1" style="--d:.7s" cx="0" cy="190" r="24"/><circle class="peca tr" pathLength="1" style="--d:.85s" cx="0" cy="190" r="10"/>
+      </g>
+      <g class="dim">
+        <line id="ext-esq" x1="140" y1="160" x2="140" y2="84"/><line x1="730" y1="162" x2="730" y2="84"/>
+        <line id="cota-l" x1="142" y1="96" x2="728" y2="96" marker-start="url(#seta)" marker-end="url(#seta)"/>
+        <text id="cota-txt" class="cota" x="435" y="84" text-anchor="middle">553 ± 3</text>
+        <path class="tr2" pathLength="1" d="M600 158 L632 126 L700 126"/>
+        <text class="cota" x="640" y="118">Ø 60</text>
+      </g>
+      </g>
+      <g class="ct"><text class="t" x="570" y="278" lang="pt">Amortecedor telescópico</text><text class="t" x="570" y="278" lang="en">Telescopic shock absorber</text>
+        <text x="570" y="303" lang="pt">Vista lateral</text><text x="570" y="303" lang="en">Side view</text>
+        <text x="570" y="321" lang="pt">Sem escala, cotas em mm</text><text x="570" y="321" lang="en">Not to scale, mm</text><text class="t" x="730" y="322">05</text></g>
     </g>
   </svg>
 </div></section>
@@ -141,12 +184,12 @@
     <tbody id="lista-sistemas" data-base=""></tbody>
   </table>
   <figure class="mapa-sis">
-    <svg viewBox="0 0 1000 300" role="img" data-label-pt="Esquema: servidor de dados, planilha do catálogo e desenhos alimentam a Central de Amortecedores; próximos sistemas se ligam à mesma base" data-label-en="Diagram: data server, catalog spreadsheet and drawings feed the Shock Absorber Hub; next systems connect to the same base" aria-label="Esquema de integração dos sistemas">
+    <svg viewBox="0 0 1000 300" role="img" data-label-pt="Esquema: servidor de dados, planilha do catálogo e desenhos alimentam a Central de Produto; próximos sistemas se ligam à mesma base" data-label-en="Diagram: data server, catalog spreadsheet and drawings feed the Product Hub; next systems connect to the same base" aria-label="Esquema de integração dos sistemas">
       <g class="no"><rect x="10" y="30" width="230" height="60" rx="8"/><text x="26" y="56" lang="pt">Servidor de dados</text><text x="26" y="56" lang="en">Data server</text><text class="s" x="26" y="76" lang="pt">ERP, só leitura</text><text class="s" x="26" y="76" lang="en">ERP, read-only</text></g>
       <g class="no"><rect x="10" y="120" width="230" height="60" rx="8"/><text x="26" y="146" lang="pt">Planilha do catálogo</text><text x="26" y="146" lang="en">Catalog spreadsheet</text><text class="s" x="26" y="166" lang="pt">fonte da verdade</text><text class="s" x="26" y="166" lang="en">source of truth</text></g>
       <g class="no"><rect x="10" y="210" width="230" height="60" rx="8"/><text x="26" y="236" lang="pt">Desenhos técnicos</text><text x="26" y="236" lang="en">Technical drawings</text><text class="s" x="26" y="256" lang="pt">referência e fornecedor</text><text class="s" x="26" y="256" lang="en">reference and supplier</text></g>
       <path class="liga" d="M240 60 C300 60 300 150 370 150"/><path class="liga" d="M240 150 H370"/><path class="liga" d="M240 240 C300 240 300 150 370 150"/>
-      <g class="no central"><rect x="370" y="105" width="250" height="90" rx="10"/><text x="390" y="142" lang="pt">Central de Amortecedores</text><text x="390" y="142" lang="en">Shock Absorber Hub</text><text class="s" x="390" y="166" lang="pt">em uso diário</text><text class="s" x="390" y="166" lang="en">in daily use</text></g>
+      <g class="no central"><rect x="370" y="105" width="250" height="90" rx="10"/><text x="390" y="142" lang="pt">Central de Produto</text><text x="390" y="142" lang="en">Product Hub</text><text class="s" x="390" y="166" lang="pt">em uso diário</text><text class="s" x="390" y="166" lang="en">in daily use</text></g>
       <path class="liga futuro" d="M620 150 C690 150 690 60 750 60"/><path class="liga futuro" d="M620 150 H750"/><path class="liga futuro" d="M620 150 C690 150 690 240 750 240"/>
       <g class="no futuro"><rect x="750" y="30" width="240" height="60" rx="8"/><text x="766" y="56" lang="pt">Próximo sistema</text><text x="766" y="56" lang="en">Next system</text><text class="s" x="766" y="76" lang="pt">em construção</text><text class="s" x="766" y="76" lang="en">being built</text></g>
       <g class="no futuro"><rect x="750" y="120" width="240" height="60" rx="8"/><text x="766" y="146" lang="pt">Sistema futuro</text><text x="766" y="146" lang="en">Future system</text><text class="s" x="766" y="166" lang="pt">mesma base de dados</text><text class="s" x="766" y="166" lang="en">same database</text></g>

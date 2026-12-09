@@ -31,7 +31,7 @@ Engenheiro Mecânico com 4+ anos em engenharia de produto automotiva (veículos 
 - Acompanhei ações de melhoria contínua, garantindo rastreabilidade das decisões técnicas e cumprimento de prazos de engenharia.
 
 ## Projetos
-- **Central de Amortecedores** — sistema web interno de engenharia de produto, construído com IA (Claude Code): catálogo, desenvolvimento de produto, validação de desenho de fornecedor com leitura pela API do Claude, ECO, IPI, vendas e curva ABC, lead time, estoque e garantia. Python, Flask, SQLite, SQL Server (somente leitura), JavaScript, Chart.js. Estudo de caso com dados fictícios: portfolio-italocuellas.vercel.app
+- **Central de Produto** — sistema web interno de engenharia de produto para peças mecânicas, em uso diário, construído com IA (Claude Code): catálogo, desenvolvimento de produto, validação de desenho de fornecedor com leitura pela API do Claude, ECO, IPI, vendas e curva ABC, lead time, estoque e garantia. Python, Flask, SQLite, SQL Server (somente leitura), JavaScript, Chart.js. Estudo de caso (telas com dados de demonstração): portfolio-italocuellas.vercel.app
 
 ## Formação acadêmica
 **Graduação em Engenharia Mecânica** — Universidade Cruzeiro do Sul, São Paulo, SP · Jan 2020 – Dez 2024

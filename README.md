@@ -16,7 +16,7 @@ O texto bilíngue fica no próprio HTML: `<span lang="pt">…</span><span lang="
 .\servir.bat
 ```
 
-Depois, abra http://localhost:8090.
+Ele abre o navegador em http://localhost:8090/index.html. Os links apontam para o `index.html` de cada pasta, então o site também abre com dois cliques no `index.html`, sem servidor (as gravações e o PDF funcionam igual).
 
 ## Currículo em PDF
 
@@ -36,7 +36,7 @@ Qualquer trecho entre `[colchetes]` sai marcado em amarelo. É uma lacuna: preen
 & "<pasta do app>\.venv\Scripts\python.exe" demo\capturar.py --so=dashboard,validacao
 ```
 
-As gravações "ao vivo" (cursor, cliques e transições reais do app, salvas como WebP animado em `assets/anim/`) saem de `--gravar=mapa,validacao,eco,dashboard,navegacao,tema`; os roteiros ficam em `CENAS`. O filtro de sigilo roda a cada passo. `--recon=/tela` lista os botões de uma tela para escrever um roteiro novo.
+As gravações "ao vivo" (cursor, cliques e transições reais do app, salvas como WebP animado em `assets/anim/`) saem de `--gravar=mapa,validacao,eco,dashboard,navegacao,tema`; os roteiros ficam em `CENAS`. A gravação é contínua (screencast do Edge, até 30 quadros por segundo; o WebSocket e o Edge sem janela ficam em `demo/cdp.py`). O filtro de sigilo roda a cada passo. Na tela, o app aparece como «Central de Produto» e os itens como «PEÇA»: a troca está na lista `R` do script injetado. `--recon=/tela` lista os botões de uma tela para escrever um roteiro novo.
 
 `demo/` fica fora do deploy. Mesmo com o filtro, olhe cada imagem antes de publicar: texto dentro de gráficos (canvas) não é conferido.
 

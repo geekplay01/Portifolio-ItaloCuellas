@@ -2,7 +2,7 @@
 
 Sou engenheiro mecânico, não programador. Mesmo assim, construí um sistema web inteiro para o meu dia a dia na engenharia de produto.
 
-O problema era conhecido: a informação de cada amortecedor ficava espalhada entre planilhas, o ERP e pastas de desenho.
+O problema era conhecido: a informação de cada produto ficava espalhada entre planilhas, o ERP e pastas de desenho.
 
 Com IA (Claude Code), fui montando, etapa por etapa, uma central que hoje junta:
 • catálogo e página de cada item;
